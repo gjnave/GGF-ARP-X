@@ -211,6 +211,7 @@ def build_source_patches(resolutions: list[Resolution]) -> list[SourcePatch]:
     qwen_name = qwen.comfy_name if qwen and qwen.status == "found" else ""
 
     patches: list[SourcePatch] = [
+        SourcePatch('scripts/qwen_colorize_references.py', '    return workflow_to_prompt(flat, save_id)\n', "    prompt_graph = workflow_to_prompt(flat, save_id)\n    for entry in prompt_graph.values():\n        if entry.get('class_type') == 'UNETLoader':\n            entry['inputs'].setdefault('weight_dtype', 'default')\n    return prompt_graph\n", 'Keep the checkpoint dtype when the Qwen subgraph omits the required UNETLoader widget.'),
         # --- Make the checkpoint backend actually buildable ----------------
         # ARP converts its UI-format graphs to ComfyUI API prompts by mapping
         # widgets_values positionally, using two hardcoded name tables. Three
