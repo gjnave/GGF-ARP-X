@@ -19,3 +19,7 @@ For diagnostics after setup, use the private runtime from this folder.
     runtime\engine\runtime\Scripts\python.exe -m arpx doctor
     runtime\engine\runtime\Scripts\python.exe -m arpx plan
     runtime\engine\runtime\Scripts\python.exe -m arpx run
+
+## Outpainting
+
+The included LTX 2.3 model list targets the default Oumoumad adapter. Keep that selection for the first test. The official adapter and other engines have their own download and access requirements. The private engine uses port 8197 and the editor uses 7870 by default.

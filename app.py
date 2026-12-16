@@ -105,7 +105,7 @@ if __name__=='__main__':
             gr.Markdown('**1. Install the engine** with Git for Windows and a current NVIDIA driver. This installs the pipeline, ComfyUI and third-party custom nodes in this app only. Watch the command window for progress.')
             result=gr.Markdown()
             gr.Button('Prepare engine').click(prep,outputs=result)
-            gr.Markdown('**2. Prepare LTX and Qwen models** after the engine is ready. Allow 90 GB for weights plus dependencies, node downloads and rendered video. Original model terms apply. Repeating this verifies existing files and resumes compatible downloads.')
+            gr.Markdown('**2. Prepare LTX and Qwen models** after the engine is ready. Use Oumoumad for LTX 2.3 outpainting. Other options, including the official adapter, may require extra downloads or approval on Hugging Face. Allow 90 GB for weights plus dependencies, node downloads and rendered video. Original model terms apply. Repeating this verifies existing files and resumes compatible downloads.')
             token=gr.Textbox(type='password',label='Optional Hugging Face read token')
             gr.Button('Download and check models',variant='primary').click(download,token,result)
     ui.launch(css=branding.CSS,server_name='127.0.0.1',server_port=args.port,inbrowser=not args.no_browser,show_error=True)
